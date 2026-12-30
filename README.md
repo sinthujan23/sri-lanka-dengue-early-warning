@@ -1,7 +1,7 @@
 # Dengue early warning for Sri Lanka
 
 This app predicts whether each of Sri Lanka's 26 health districts will have a **dengue outbreak two weeks
-ahead**. It shows a low, medium or high risk, the expected number of cases, and the reasons.
+ahead**. It shows a low, medium or high risk, the expected number of cases, what to do, and the reasons.
 
 Built for CM4371 Machine Learning & Pattern Recognition.
 
@@ -31,7 +31,20 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app opens at http://localhost:8501. The trained model is included, so no training is needed.
+The app opens at http://localhost:8501. The trained model is included, so no training is needed. The first page
+takes about 15 seconds to load. After installation, the app needs no internet connection.
+
+| Page | What it answers |
+|---|---|
+| My district | Is my district at risk, and what should I do? |
+| Island map | Which districts are at risk? |
+| Try your numbers | What happens if I enter new case and rain numbers? |
+| Track record | Were earlier forecasts right? |
+| How it works | How was the model built and tested, and what are its limits? |
+
+![Map and table of all districts](docs/images/app_all_districts.png)
+
+![Entering new numbers changes the forecast](docs/images/app_your_numbers.png)
 
 To repeat every step:
 
@@ -88,9 +101,10 @@ On the test, LightGBM alone ranks outbreaks slightly better (PR-AUC), while the 
 
 | Path | Contents |
 |---|---|
-| `app.py` | The Streamlit app |
+| `app.py`, `views/` | The Streamlit app and its five pages |
+| `ui.py`, `static/` | Shared design, page elements, font and logo |
 | `src/` | Download, cleaning, features, tuning, training and forecasting |
-| `data/` | Raw data, final dataset and data card |
+| `data/` | Raw data, final dataset, district map and data card |
 | `models/` | Trained model, chosen settings, test results |
 | `tests/` | Checks, including one that no input uses future data |
 
@@ -100,6 +114,8 @@ Dengue cases: Epidemiology Unit, Ministry of Health, through
 [denguedatahub](https://github.com/thiyangt/denguedatahub) (T. S. Talagala, GPL-3); National Dengue Control Unit
 [weekly updates](https://www.dengue.health.gov.lk/weekly-report/), partly through
 [nuuuwan/lk_dengue](https://github.com/nuuuwan/lk_dengue) (MIT). Weather: [NASA POWER](https://power.larc.nasa.gov/).
+District map: [geoBoundaries](https://www.geoboundaries.org/), from OpenStreetMap contributors (ODbL 1.0).
+Font: [Public Sans](https://public-sans.digital.gov/) (SIL Open Font License).
 Libraries: LightGBM, CatBoost, scikit-learn, Optuna, pandas, Streamlit, Plotly.
 
 The code and dataset are shared under [GPL-3](LICENSE), the licence of the main data source.
