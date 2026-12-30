@@ -1,0 +1,13 @@
+{
+  "score": 0.8427128586890122,
+  "first_trial": 0.8412787629261066,
+  "trials": 16,
+  "metric": "PR-AUC",
+  "params": {
+    "iterations": 150,
+    "learning_rate": 0.0922550836436334,
+    "depth": 5,
+    "l2_leaf_reg": 38.69783240526225,
+    "rsm": 0.23370428267783336
+  }
+}

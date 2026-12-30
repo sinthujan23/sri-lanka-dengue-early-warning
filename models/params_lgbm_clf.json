@@ -1,0 +1,15 @@
+{
+  "score": 0.842868290234502,
+  "first_trial": 0.8345963489353991,
+  "trials": 40,
+  "metric": "PR-AUC",
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.03627145478290753,
+    "num_leaves": 31,
+    "min_child_samples": 158,
+    "subsample": 0.9968842493415848,
+    "colsample_bytree": 0.45960690067533005,
+    "reg_lambda": 0.35111762417669967
+  }
+}

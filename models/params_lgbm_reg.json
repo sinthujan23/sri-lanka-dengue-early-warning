@@ -1,0 +1,15 @@
+{
+  "score": -0.5583136448857771,
+  "first_trial": -0.5710228569314707,
+  "trials": 30,
+  "metric": "-RMSE (log change)",
+  "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.013371193710338805,
+    "num_leaves": 30,
+    "min_child_samples": 200,
+    "subsample": 0.6461003764541331,
+    "colsample_bytree": 0.2737884533498986,
+    "reg_lambda": 12.750955682506435
+  }
+}
