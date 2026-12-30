@@ -49,6 +49,12 @@ This combined dataset is shared under **GPL-3**, because the main source uses th
 
 All 20 Control Unit reports that were read match the national total printed in the same report.
 
+## Map file
+
+`geo/districts.geojson` holds simplified district borders for the app's map, from
+[geoBoundaries](https://www.geoboundaries.org/) (OpenStreetMap contributors, ODbL 1.0). It is not used by the model.
+Kalmunai is a health area inside Ampara district, so it has no border of its own there.
+
 ## Known limitations
 
 - Only **reported** cases are counted. Real numbers are higher, and yearly totals here are often below
