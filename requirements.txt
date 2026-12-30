@@ -8,3 +8,5 @@ matplotlib==3.11.2
 streamlit==1.49.1
 plotly
 joblib
+pypdf
+pytest

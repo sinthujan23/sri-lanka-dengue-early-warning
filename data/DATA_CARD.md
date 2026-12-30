@@ -4,17 +4,18 @@
 
 | | |
 |---|---|
-| Records | 26,910 (one row = one district in one week) |
+| Records | 27,118 (one row = one district in one week) |
 | Areas | 26 health districts: the 25 districts, with Kalmunai counted separately from Ampara |
-| Period | 1,035 weeks, from 23 December 2006 to 25 October 2026 |
-| Usable case counts | 24,793 (the rest are marked as faulty, see below) |
+| Period | 1,043 weeks, from 23 December 2006 to 20 December 2026 |
+| Usable case counts | 25,001 (the rest are marked as faulty, see below) |
 
 ## Sources
 
 | Data | Original source | Obtained through | Licence |
 |---|---|---|---|
 | Weekly cases, 2006-2026 | Weekly Epidemiological Reports, Epidemiology Unit, Ministry of Health, Sri Lanka | [denguedatahub](https://github.com/thiyangt/denguedatahub) by T. S. Talagala | GPL-3 |
-| Weekly cases, June 2026 (2 weeks) and from 17 August 2026 | Weekly Dengue Update, National Dengue Control Unit | [nuuuwan/lk_dengue](https://github.com/nuuuwan/lk_dengue) | MIT |
+| Weekly cases from 17 August 2026 | [Weekly Dengue Update](https://www.dengue.health.gov.lk/weekly-report/), National Dengue Control Unit | Official PDF reports, weeks 32 to 51 | Government report, credited |
+| Weekly cases, 2 weeks in June 2026 | Weekly Dengue Update, National Dengue Control Unit | [nuuuwan/lk_dengue](https://github.com/nuuuwan/lk_dengue) | MIT |
 | Daily weather | [NASA POWER](https://power.larc.nasa.gov/) | NASA POWER API | Free to use with credit |
 
 This combined dataset is shared under **GPL-3**, because the main source uses that licence.
@@ -43,11 +44,10 @@ This combined dataset is shared under **GPL-3**, because the main source uses th
 | **Lost digits.** From the week of 17 July 2021 to the week of 24 December 2022, numbers above 99 lost digits when the PDF reports were read. Colombo drops from 216 to 13 in one week. The 2022 total is 31,674 in the source file, but the [official total is 76,689](https://reliefweb.int/report/sri-lanka/simplified-early-action-protocol-sri-lanka-dengue-seap-no-seap2024lk01). | 1,976 | `cases` left empty |
 | **Copied weeks.** Weeks identical to the week before in every district (January 2012, February 2025). | 52 | `cases` left empty |
 | **No report.** Zero cases in a district that usually has 10 or more a week, or a district absent from the source. | 89 | `cases` left empty |
-| **Copied or late 2026 weeks.** Two identical weeks in June 2026, and incomplete numbers from 17 August 2026. | 312 | Replaced with Control Unit figures |
+| **Copied or late 2026 weeks.** Two identical weeks in June 2026, and incomplete numbers from 17 August 2026. | 520 | Replaced or added from Control Unit reports, which run to 20 December 2026 |
 | Two date formats, and spelling differences in district names | | Made consistent |
 
-Two of the replaced weeks (ending 20 September and 11 October 2026) were not in any Control Unit
-report. Their cases were worked out from the running totals in the reports before and after them.
+All 20 Control Unit reports that were read match the national total printed in the same report.
 
 ## Known limitations
 

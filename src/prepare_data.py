@@ -32,20 +32,12 @@ def load_main():
 
 
 def load_ndcu():
-    """Weekly cases from the NDCU updates. Weeks with no report are found from the running totals."""
+    """Weekly cases from the NDCU updates. Each report gives its own week and the week before."""
     n = pd.read_csv(RAW / "ndcu_weekly_2026.csv", parse_dates=["week_end"])
-    wide = lambda col: n.pivot(index="week_end", columns="district_name", values=col).sort_index()
-    this_week, last_week, total = (wide(c) for c in (
-        "n_this_year_this_week", "n_this_year_last_week", "cum_n_this_year"))
+    wide = lambda col: n.pivot(index="week_end", columns="district", values=col).sort_index()
+    this_week, last_week = wide("this_week"), wide("last_week")
     last_week.index = last_week.index - pd.Timedelta(days=7)
-    cases = this_week.combine_first(last_week)
-    for a, b in zip(total.index[:-1], total.index[1:]):
-        between = pd.date_range(a + pd.Timedelta(days=7), b, freq="7D")
-        gaps = [w for w in between if w not in cases.index]
-        if len(gaps) == 1:
-            known = cases.loc[[w for w in between if w in cases.index]].sum()
-            cases.loc[gaps[0]] = (total.loc[b] - total.loc[a] - known).clip(lower=0)
-    t = cases.sort_index().rename_axis("week_end").reset_index().melt(
+    t = this_week.combine_first(last_week).rename_axis("week_end").reset_index().melt(
         "week_end", var_name="district", value_name="cases_reported")
     t["week_start"] = t.week_end - pd.Timedelta(days=6)
     t["source"] = "NDCU"

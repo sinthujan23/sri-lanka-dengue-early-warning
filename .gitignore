@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 *.log
+data/raw/ndcu_reports/
