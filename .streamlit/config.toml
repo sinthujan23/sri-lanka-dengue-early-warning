@@ -1,6 +1,27 @@
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#0f4f4c"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#15211f"
+linkColor = "#0f4f4c"
+borderColor = "#d5dedb"
+showWidgetBorder = true
+baseRadius = "8px"
+baseFontSize = 16
+font = "Public Sans"
+headingFont = "Public Sans"
+
+[[theme.fontFaces]]
+family = "Public Sans"
+url = "app/static/PublicSans.ttf"
+weight = "100 900"
+
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

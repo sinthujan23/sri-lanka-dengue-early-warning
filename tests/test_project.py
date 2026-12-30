@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from features import HORIZON, build, load  # noqa: E402
 from forecast import forecast, load_model, reasons, what_if  # noqa: E402
 
@@ -63,15 +63,37 @@ def test_more_cases_give_more_risk(data, model):
     assert high.expected_cases[0] > low.expected_cases[0]
 
 
-def test_app_pages_and_prediction():
+def page(path):
     from streamlit.testing.v1 import AppTest
-    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-    assert not app.exception and len(app.metric) == 4
-    for page in app.radio[0].options[2:]:
-        app.radio[0].set_value(page).run()
-        assert not app.exception, page
-    app.radio[0].set_value("Enter your own numbers").run()
-    app.number_input[3].set_value(150)
+    return AppTest.from_file(str(ROOT / path), default_timeout=60).run()
+
+
+def text(app):
+    """All text written with st.html on a page."""
+    return " ".join(e.proto.body for e in app.get("html"))
+
+
+@pytest.mark.parametrize("path", ["app.py"] + [f"views/{n}.py" for n in ("district", "island", "simulate", "record", "method")])
+def test_page_opens(path):
+    app = page(path)
+    assert not app.exception and len(app.title) == 1
+
+
+def test_district_page_follows_the_choice():
+    app = page("views/district.py")
+    assert "Trincomalee: " in text(app)
+    app.selectbox[0].set_value("Colombo").run()
+    assert not app.exception and "Colombo: " in text(app) and "Trincomalee: " not in text(app)
+
+
+def test_own_numbers_change_the_forecast():
+    app = page("views/simulate.py")
+    assert "With your numbers" not in text(app)
+    boxes = [b for b in app.number_input if b.label.startswith("Week of")]
+    assert len(boxes) == 4
+    for box, cases in zip(boxes, (40, 70, 110, 150)):
+        box.set_value(cases)
     app.button[0].click().run()
-    assert not app.exception and len(app.metric) == 4
-    assert app.radio[0].value == "Enter your own numbers"   # stays on the same page
+    assert not app.exception and "With your numbers" in text(app) and "High risk" in text(app)
+    app.selectbox[0].set_value("Kandy").run()                   # an old result must not stay for another district
+    assert not app.exception and "With your numbers" not in text(app) and "Kandy: " in text(app)
