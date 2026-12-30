@@ -63,14 +63,15 @@ def test_more_cases_give_more_risk(data, model):
     assert high.expected_cases[0] > low.expected_cases[0]
 
 
-def test_app_runs_and_predicts():
+def test_app_pages_and_prediction():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-    assert not app.exception
-    before = len(app.metric)
-    boxes = [n for n in app.number_input if "3 weeks" not in n.label]
-    boxes[2].set_value(150)
+    assert not app.exception and len(app.metric) == 4
+    for page in app.radio[0].options[2:]:
+        app.radio[0].set_value(page).run()
+        assert not app.exception, page
+    app.radio[0].set_value("Enter your own numbers").run()
+    app.number_input[3].set_value(150)
     app.button[0].click().run()
-    assert not app.exception and len(app.metric) == before + 4
-    app.selectbox[0].set_value("Colombo").run()
-    assert not app.exception
+    assert not app.exception and len(app.metric) == 4
+    assert app.radio[0].value == "Enter your own numbers"   # stays on the same page

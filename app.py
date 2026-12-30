@@ -92,10 +92,11 @@ names = list(DISTRICTS)
 st.title("🦟 Dengue early warning for Sri Lanka")
 st.caption(f"Predicts whether a district will be above its dengue alert level two weeks ahead. "
            f"Data up to {data.week_end.max():%d %B %Y}.")
-tab_one, tab_try, tab_map, tab_check, tab_about = st.tabs(
-    ["My district", "Enter your own numbers", "All districts", "Was it right?", "About the model"])
+PAGES = ["My district", "Enter your own numbers", "All districts", "Was it right?", "About the model"]
+page = st.radio("Page", PAGES, horizontal=True, label_visibility="collapsed")
+st.divider()
 
-with tab_one:
+if page == PAGES[0]:
     district = st.selectbox("District", names, index=names.index("Trincomalee"), key="one")
     i = newest.index[newest.district == district][0]
     show_result(newest.loc[i], newest_rows.loc[[i]])
@@ -113,12 +114,12 @@ with tab_one:
                   annotation_text="Alert level for the predicted week", annotation_font_color=GREY)
     st.plotly_chart(style(fig, y_title="Cases per week"), width="stretch")
 
-with tab_try:
+elif page == PAGES[1]:
     st.write("Change the latest numbers and see how the forecast changes. The boxes start with the newest data.")
     district = st.selectbox("District", names, index=names.index("Trincomalee"), key="try")
     h = data[data.district == district].tail(4)
     with st.form("inputs"):
-        labels = ["3 weeks before", "2 weeks before", "1 week before", "Latest week"]
+        labels = [f"Week of {d.day} {d:%b}" for d in h.week_start]
         st.markdown("**Dengue cases reported**")
         cases = [c.number_input(l, 0, 5000, int(v) if pd.notna(v) else 0, key=f"c{district}{l}")
                  for c, l, v in zip(st.columns(4), labels, h.cases)]
@@ -130,17 +131,17 @@ with tab_try:
         result, rows = what_if(model, data, district, cases, rain)
         show_result(result.iloc[0], rows.iloc[[0]])
 
-with tab_map:
+elif page == PAGES[2]:
     counts = newest.risk.value_counts()
     st.markdown(f"**Week of {week_text(newest.target_week.iloc[0])}:** " + ", ".join(
         f"{RISK[k][1]} {counts.get(k, 0)} {k.lower()}" for k in RISK))
     left, right = st.columns([1, 1])
     fig = go.Figure()
-    for level, (color, icon) in RISK.items():
+    for level, (color, _) in RISK.items():
         s = newest[newest.risk == level]
         fig.add_scattermap(
             lat=[DISTRICTS[n][0] for n in s.district], lon=[DISTRICTS[n][1] for n in s.district],
-            name=f"{icon} {level} risk", mode="markers", marker=dict(size=18, color=color),
+            name=f"{level} risk", mode="markers", marker=dict(size=18, color=color),
             text=s.district, customdata=s[["probability", "expected_cases"]],
             hovertemplate="<b>%{text}</b><br>Outbreak chance %{customdata[0]:.0%}"
                           "<br>Expected cases %{customdata[1]:.0f}<extra></extra>")
@@ -156,7 +157,7 @@ with tab_map:
         "Alert level": view.alert_level.round().astype(int)}), hide_index=True, height=620,
         width="stretch")
 
-with tab_check:
+elif page == PAGES[3]:
     tests, metrics = get_tests()
     st.write("These forecasts were made for 2025 and 2026 by a model trained **only on data before 2025**, "
              "so we can compare them fairly with what really happened.")
@@ -183,7 +184,7 @@ with tab_check:
             "Risk given": [risk_level(x, metrics["cut"]) for x in t["stack"]],
             "Outbreak?": real.map({True: "Yes", False: "No"})}), hide_index=True, width="stretch")
 
-with tab_about:
+elif page == PAGES[4]:
     _, metrics = get_tests()
     st.markdown(
         "**Model:** a stacked ensemble. LightGBM and CatBoost each estimate the chance of an outbreak, a second "
